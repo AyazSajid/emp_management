@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+
+      <div class="card shadow-lg p-4 rounded-4">
+        <h4 class="text-center mb-4">Update Employee detail</h4>
+
+        <form action="/doupdateemployee/{{singleemp.id}}/" method="POST">
+          {% csrf_token %}
+
+        
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label">Employee ID</label>
+              <input type="text" name="employeeid" class="form-control" placeholder="Enter Employee ID" required value="{{singleemp.employeeid}}" >
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Name</label>
+              <input type="text" name="name" class="form-control" placeholder="Enter Name" required value="{{singleemp.name}}" >
+            </div>
+          </div>
+
+      
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label">Phone</label>
+              <input type="text" name="phone" class="form-control" placeholder="Enter Phone Number" required value="{{singleemp.phone}}" >
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              <input type="email" name="email" class="form-control" placeholder="Enter Email Address" required value="{{singleemp.email}}" >
+            </div>
+          </div>
+<div class="mb-4">
+  <label class="form-label">Address</label>
+  <textarea name="address" class="form-control" rows="3"
+  placeholder="Enter Address" required >{{ singleemp.address }}</textarea>
+</div>
+<div class="container text-center m-3">
+      <button type="submit" class="btn btn-sm btn-outline-success w-100 py-2">
+            Update
+          </button>
+</div>
+         
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% endblock content %}
